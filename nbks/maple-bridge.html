@@ -50,13 +50,13 @@
     document.getElementById("calligraphy").src = await FileAttachment("./data/maple-bridge/ZhengZhong_shu_FengQiaoYeBo_ZhangJi.jpg").url();
     // --- preprocessing ---
     const spels = new Map(await FileAttachment("./data/maple-bridge/spels.json").json());
-    fieldElem.innerHTML = Array.from(spels.values())
-      .map((spel) => spel.html)
-      .join("");
+    // the spans are made from the spels' fields (fieldHtml), so
+    // editing a spel's leftvw/topvw in spels.json moves it
+    const { play, splitIntoChars, fieldHtml } = await import("scoringthespeltair");
+    fieldElem.innerHTML = fieldHtml(spels, { fonts: config.fonts });
     const paras = await FileAttachment("./data/maple-bridge/paras.json").json();
     const scores = await FileAttachment("./data/maple-bridge/scores.json").json();
 
-    const { play, splitIntoChars } = await import("scoringthespeltair");
     if (config.charFades) splitIntoChars(fieldElem);
     if (config.running) play(config, fieldElem, spels, paras, scores);
   </script>

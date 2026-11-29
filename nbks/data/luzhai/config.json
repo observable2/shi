@@ -1,7 +1,7 @@
 {
 "running":true,
 "startPara":0,
-"cycleScores":false,
+"cycleScores":true,
 "fadeStyle":"together",
 "fadeOrder":"shown",
 "holdMs":0,
@@ -9,7 +9,7 @@
 "fadeWords":5,
 "charFades":true,
 "charIntervalMs":80,
-"durationScale":1,
+"durationScale":1.5,
 "interScoreMs":3000,
 "interFieldMs":3000,
 "interParaMs":1000,
@@ -26,5 +26,6 @@
 "opsz":14,
 "ligatures":"no-common-ligatures",
 "clmnRight":35,
-"fadeOut":"score"
+"fadeOut":"score",
+"fonts":{"cursive":{"family":"Liu Jian Mao Cao","sizeVw":5}}
 }

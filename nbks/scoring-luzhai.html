@@ -5,7 +5,7 @@
     # Scoring Luzhai
     #### *Luzhai*, translated by John Cayley
     Working notebook for this poem, made from the Scoring Template
-    (version 1.4.0). Enter the translation, with its markup, in the
+    (version 1.5.0). Enter the translation, with its markup, in the
     `galley` cell and set the configuration in the `config` cell.
     Then save the data files from the Export cell into
     `nbks/data/luzhai/` (it asks before replacing a file; or download
@@ -27,13 +27,14 @@
     // "@v0.5.0" pins it. To move to a new release, change this
     // tag (scripts/bump.js does it for a whole project; see the
     // engine's README, "Releases").
-    const engine = "https://cdn.jsdelivr.net/gh/observable2/scoringthespeltair@v0.17.0";
+    const engine = "https://cdn.jsdelivr.net/gh/observable2/scoringthespeltair@v0.18.0";
     const load = async (f) => {
       try { return await import(`${engine}/${f}`); }
       catch (e) { throw new Error(`Could not load the engine file ${f} from ${engine} (offline, or tag missing?): ${e.message}`); }
     };
     const { createConfig, expandScoreSettings, configSchema, measuredWith } = await load("config.js");
     const { typeCss } = await load("typography.js");
+    const { spelHtml, fontCss: engineFontCss, escapeText } = await load("spel-html.js");
 
     // createConfig gives every setting the engine's default and
     // applies only what you override here (it warns in the console
@@ -91,7 +92,7 @@
       // creditsPauseMs: 0,  // #byline shown at cycle end
 
       // startPara: 0,       // paragraph a cycle starts at
-      // cycleScores: false, // true: a cycle plays every
+      cycleScores: true, // true: a cycle plays every
       //   score in turn (see scoreSettings)
 
       // --- PAGE: applied by the page's CSS. Defaults shown.
@@ -790,11 +791,16 @@
     // from `perScore` (config cell) if it names any scores:
     // expandScoreSettings needs the number of scores, which is known
     // only here.
-    const exportedConfig = Object.keys(perScore).length
-      ? { ...config, scoreSettings: expandScoreSettings(perScore, exportedScores.length) }
-      : config
+    // The galley's font names (the `fonts` table, config cell) go with
+    // it: the player makes each spel's span from its record and this
+    // table (spelHtml).
+    const exportedConfig = {
+      ...config,
+      ...(Object.keys(fonts).length ? { fonts } : {}),
+      ...(Object.keys(perScore).length ? { scoreSettings: expandScoreSettings(perScore, exportedScores.length) } : {})
+    }
     // spels-raw.json: a copy of spels.json as the notebook makes it,
-    // for when spels.json is edited by hand (positions, text, html).
+    // for when spels.json is edited by hand (positions, text).
     // Compare them (`diff spels-raw.json spels.json`) to see the edits;
     // the folder check below does not select a spels.json that differs
     // from the spels-raw.json on disk, so a re-export doesn't lose them.
@@ -1244,12 +1250,10 @@
         const topvw = r3(pxToVw(m.top - origin.get(s.ofld)));
         const indentvw = r3(pxToVw(m.indent));
         const inner = inners[i];
-        const attr = id.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
         return {
-          id, index: i, string: s.text, start: s.start, end: s.end, implicit: !!s.implicit,
+          id, index: i, string: s.text, ...(inner !== escapeText(s.text) ? { inner } : {}), start: s.start, end: s.end, implicit: !!s.implicit,
           para: s.para, clmn: s.clmn, ofld: s.ofld, sctn: s.sctn, chpt: s.chpt, font: s.font,
-          leftvw, topvw, widthvw: r3(pxToVw(m.width)), heightvw: r3(pxToVw(m.height)), indentvw,
-          html: `<span id="${attr}" class="spel" style="left:${leftvw}vw;top:${topvw}vw;white-space:pre${indentvw ? `;text-indent:${indentvw}vw` : ""}${s.font ? `;${fontCss(s.font)}` : ""}">${inner}</span>`
+          leftvw, topvw, widthvw: r3(pxToVw(m.width)), heightvw: r3(pxToVw(m.height)), indentvw
         };
       });
     }
@@ -1549,11 +1553,7 @@
     // The CSS declarations of a font name ("" for none): its family and
     // its size, if it has one. Single quotes, so it can sit inside a
     // style="..." attribute.
-    const fontCss = (name) => {
-      if (!name) return ""
-      const { family, sizeVw } = fontEntry(name)
-      return `font-family:'${family}', serif` + (sizeVw ? `;font-size:${sizeVw}vw` : "")
-    }
+    const fontCss = (name) => engineFontCss(name, fonts)
   </script>
   <script id="29" type="module">
     // converts pixel measurements to the more flexible vw (viewport

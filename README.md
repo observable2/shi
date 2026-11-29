@@ -71,7 +71,11 @@ Google font Liu Jian Mao Cao: wrap them in
 are in the `fonts` table in the `config` cell). An entry is a family,
 or `{ family, sizeVw }` to give those spels their own font size in vw
 (the rest keep `fontSizeVw`). The notebook measures them in that font
-and size, and the exported spels carry both in their `html`. The
+and size; the exported spels carry the font's name (`font`) and
+`config.json` the `fonts` table, from which the player gives each
+spel its family and size (the page's spans are made from the spel
+records, so editing a spel's `leftvw` or `topvw` in `spels.json`
+moves it). The
 spaces inside a region are in its font too, so an indent is measured as
 the galley shows it.
 `custom.tmpl` links the font from Google Fonts for every page in this
