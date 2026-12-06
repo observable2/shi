@@ -80,6 +80,17 @@ spaces inside a region are in its font too, so an indent is measured as
 the galley shows it.
 `custom.tmpl` links the font from Google Fonts for every page in this
 project; the browser fetches only the slices of characters used.
+Liu Jian Mao Cao has no 麚 (U+9E9A, in 麇麚迹). `tools/luzhai_glyph.py`
+composes it from the font's own strokes, stacked as the font sets 麇
+(the 鹿 of 麇 on top, the 叚 of 霞 where 麇 has its 禾; 叚 itself is
+not in the font; whole contours
+moved and scaled, none redrawn),
+writes `nbks/data/luzhai/liujianmaocao-supplement.woff2` and prints the
+`@font-face` rule that `custom.tmpl` carries inline (family "Liu Jian Mao
+Cao", `unicode-range: U+9E9A`, so it joins the Google faces for that one
+character). The glyph is a design of ours, not part of the font; the
+supplement is under the font's licence (SIL OFL 1.1). Needs
+`pip install fonttools brotli`.
 
 **Timing Chinese.** The notebook's linear scores time each Han character
 by the letters of its pinyin (about 450 ms a syllable, 1.8 to 2 s for a

@@ -22,6 +22,17 @@
          (family "Source Serif 4 Variable") */
       @import url("@fontsource-variable/source-serif-4/opsz.css");
       @import url("@fontsource-variable/source-serif-4/opsz-italic.css");
+      /* 麚 (U+9E9A) is not in Liu Jian Mao Cao. This face adds it,
+         composed from the font's own 鹿 (over) and 叚 (under) by tools/luzhai_glyph.py
+         (SIL OFL 1.1); same family name as the Google faces, and its
+         unicode-range answers for that one character only. */
+      @font-face {
+        font-family: 'Liu Jian Mao Cao';
+        font-style: normal;
+        font-weight: 400;
+        unicode-range: U+9E9A;
+        src: url(data:font/woff2;base64,d09GMgABAAAAAAWgAAoAAAAACcQAAAVWAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAqIHIZFATYCJAMGCwYABCAFhysHLhsxCCMRpoSKCOCvD2wi0xX8q0c0ESFEHGDUOBnjeKTIDblhQ92ydsl32i1bh8UbQJ6RM5E/tmH6GX0/ePr2Y39nZjlvMWliIZpHk5DIVPPNJBFveKsksSj+/+V+b8n8qjwbKBArNAJdVacWKWsTu0lKAO4QjT93HABXc/nzSq18aEOqqQNA1QPa0F4AharTbZkZNub/t7/v4X6soJmFcTrxqZAWrExmKEpkIlvOhBt/Przc///3K740YdMcCWAz9897P+50YSRW2ByP3TXMptUFXMDyxQblfYh3opq6+V4xh0yTGBzA4gHqqoTNWfgSse7/f9iDdgG0eQcrYECGIbS3Iw+cIlyS//9nEs9UQmqDOykCCQSZJchj/vyiPZ7VmZykRq0VG8nTOtoQzmlmsnGfb1OI7IVwHM+3sxHzroQVNl7z6S912yTMRHYvAqs5ojReesO3s9elN9dD3dZ7BeLeyAW1990r5p4V+iC6FUDNq7BHZaPn0pOuhHc7oqDmGDBEjprlTkm/yTwRp9ZElsJSXq2Ysd91+4onkNA+R0K81ijNbCL4yCY4atuCFW4mQbvwfKNma9cM+XX8SAqN7yWw88TdLGi+ynGOBDS4jjMLLu8qx83qaU0M5nxtQr7N17nqmVKqp8YjCl5u7ibOLgVRHzPXnJNQrL26vc0x78VL5m8TvdvbthW+UT+ba6rx9iEKRd9bgGP2+gsSdsQBCe61AjDh/+ZmXlBFodlQc02xYkaAmvvefJ2PfJsEl7OTZ++SQpC7meAxO9aeDmTh0J/uyL8pi2EZunJmfm5+ifcRWBATKn8vupFIxBzDUN0gbcFUXjYOBHoKnAgMbMXyrwt/8Tni/v6zdoKjnwZAFM5iTBgMEWe9pSwfc6dwRSjNBu7n+Xvt7XwQ8b/82xs/zEUCmn9XHnculyyzPGYvCZHuzLQkhgZd9gxKtuLoOmkgO88wNAw80jHLZLTFyJzHiuQzllet+pVg+HKG79KgOMH8bLhYeq2qDY0RRC5Cz7wSYSAKUy6dwnnuGzWuuPvovJ5YnJj1NcdVyK3fOTOiwWbCqXbivq1wa7hy7y4ndHhbQ7D5s6znOMMP6/WVYSHaejKW7xic9mnwc9d2bpwr3xO93QYvq4O1huGNMaPOLFn75D/Wmk87x8AZpnfr04vMmdMDg93xtJ2O5WrTg3QhxIJzp0vOCL9tiTUG2BwxHEbE6DeIvE+79/mOFoayhp6r9J8eRQz2L+uVlqsIAAIIXP/IS+pIrnvzZg8A91Utv+jjH/63lmHtgKEmA4N01KFDzQ3KLgJZVDHEzKoSSERwWAoqcUzYMB0QO4XUaacSseNMpOX46iQyXw1xT8eC5AmxUyjQnEqSdjoTWdbfThKl+npdnB36DFvM3rVABu6xh1vkFTxwgjNOwXZQXFrY+91pjXyGm+3itrKZcEUtKiR78eMb4RTng9qwwD5DXpWcJKftfb84jheAZ+eIEyZquIqaPywCny2fm2Dl327uT90gGGCzbexictE4gLzGcBSP9cE44azJA1dnVHpqtQJMIx8FdOSKOQAngzyYnnvsabj15hXwAKQ9oyD8e8nPDVrXAQkRMUcA705zswLPTTPTkk/upHdlJ09NXdGG/2Dn22NCqB2bARZ153rhkmwmCGVyscly2ohGq64NKbJQFlAZkAxyW+5VdYs7CIG33nsuhlLLr7RsM7kIqGlCwjoMXVYFTfpEYGjUZdQgVJskJ97+5V4MCppQ166sbzf3+Sevf5H76j0XOKBPDs0Wyc3HBHh52woSR94ultWPHLjQrLEG+PXsIxr1V5hepCcA) format('woff2');
+      }
       /* The page rules below (black stage, no cursor, no margins,
          full-width main) apply to every page except a scoring
          notebook, which contains the element #galley (scoring-
