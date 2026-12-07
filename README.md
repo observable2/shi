@@ -102,6 +102,53 @@ a per-syllable constant, fitting to a recording) are in the engine's
 README, "Reading Chinese". It needs engine 0.16.0 or later; an older
 engine times a character as one letter.
 
+**Chinese durations in `nbks/data/luzhai/scores.json`.** The durations of
+the Han characters in the three scores were set by hand, by rules, not by
+the notebook's linear estimate (`scores-timeToRead.json` still has that).
+The English spels and their durations are untouched. The rules, for a
+character played with no English between the characters:
+
+- *Reading time*: 112 ms for each letter of its pinyin (the linear
+  estimator's own figure, without the whitespace of the galley's rows).
+- *Line of the poem*: the second character of a five-character line
+  gets +500 ms, and the last gets +1000 ms.
+- *The tone* adds a little, after the standing observation that in
+  isolated syllables tone 3 is longest and tone 4 shortest, tones 1 and 2
+  between them: tone 1 +30 ms, tone 2 +50 ms, tone 3 +80 ms, tone 4 +0.
+  A compromise, not a measurement: the effect is real but small, the order
+  of tones 1 and 2 varies between studies and speakers, and in connected
+  speech position in the phrase matters more than the tone. The additions
+  are meant to be subtly noticeable. The neutral tone (none here) would
+  be shorter than all four.
+- *Tone sandhi* is applied in the two ordinary cases: 不 before a fourth
+  tone (不见) is read as tone 2, and a third tone before another (语响,
+  返景) as tone 2. The shortened "half-third" tone of a third tone before
+  a first, second or fourth tone is ignored (it counts as tone 3).
+- In score 2 (ofld2) the last character, 迹, carries the pause before the
+  English (2075 ms) instead of the +1000 of a line end.
+- Scores 0 and 1 have the same duration for each character of ofld1
+  (score 0 plays them in an unconventional order, score 1 in the
+  poem's); the durations are those of the poem read in order, with no
+  English between.
+
+The tones, with the surface tone after sandhi (the 5-character lines):
+
+| ofld | line | tones (1 = ¯, 2 = ˊ, 3 = ˇ, 4 = ˋ) |
+|---|---|---|
+| 1 | 空山不见人 | 1 1 2 4 2 |
+| 1 | 但闻人语响 | 4 2 2 2 3 |
+| 1 | 返景入深林 | 2 3 4 1 2 |
+| 1 | 复照青苔上 | 4 4 1 2 4 |
+| 2 | 日夕见寒山 | 4 1 4 2 1 |
+| 2 | 便为独往客 | 4 2 2 3 4 |
+| 2 | 不知深林事 | 4 1 1 2 4 |
+| 2 | 但有麇麚迹 | 4 3 1 1 4 |
+
+In ofld2, 为 is read wéi (tone 2), 麇 jūn (tone 1). These durations are
+edits to `scores.json` by hand: an export that replaces an ofld
+overwrites them (the notebook's export keeps an ofld it did not
+replace, and backs up what it replaces in `_export-backup/`).
+
 ## What came from where
 
 - `mapleBridge.md`, `riverSnow.md`, `treadingVoid.md` (Framework
