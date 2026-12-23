@@ -3,7 +3,7 @@ import { defaultConfig } from "scoringthespeltair";
 // all times are in milliseconds
 const config = {
   ...defaultConfig,
-  startPara: 0,
+  startField: 0,
   fontWeight: 300, // the weight spels.json was measured at
   charFades: false, // whole spels fade in and out
   fadeWords: -1, // scores do their own fading

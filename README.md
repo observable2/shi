@@ -177,7 +177,7 @@ Not brought over: `you.md` (an unfinished experiment) and the unused
   fonts are bundled (Source Serif 4), not loaded from Google.
 - **Maple Bridge's ten scores** were hard-coded in its page (per-score
   speed, `glow` effect, shuffling, gaps). They are now data in its
-  `config.js` (`cycleScores`, `scoreSettings`), described in the
+  `config.js` (`scoreSettings`), described in the
   engine's README under "Per-score settings".
 - **Timing.** The old pages also paused 3 s at the start of *every*
   pass through the poem (Maple Bridge, Treading the Void). Treading the

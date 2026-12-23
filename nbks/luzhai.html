@@ -49,7 +49,7 @@
     typeStyle.textContent = typeCss(config, "#field");
     document.head.append(typeStyle);
     // --- DEBUG configuration
-    // config.startPara = 1; // DEBUG: start at a later paragraph
+    // config.startField = 1; // DEBUG: start the cycle at the second ofld
     // config.running = false; // DEBUG
     const fieldElem = document.getElementById("field");
     const spels = new Map(await FileAttachment("./data/luzhai/spels.json").json());

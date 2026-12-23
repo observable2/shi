@@ -1,7 +1,6 @@
 {
 "running":true,
-"startPara":0,
-"cycleScores":true,
+"startField":0,
 "fadeStyle":"together",
 "fadeOrder":"shown",
 "holdMs":0,
@@ -12,7 +11,6 @@
 "durationScale":1.5,
 "interScoreMs":3000,
 "interFieldMs":3000,
-"interParaMs":1000,
 "interCycleMs":3000,
 "creditsPauseMs":0,
 "fieldFadeMs":2500,
