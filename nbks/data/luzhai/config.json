@@ -1,11 +1,11 @@
 {
 "running":true,
-"startField":"ofld1",
+"startField":0,
 "fadeStyle":"together",
 "fadeOrder":"shown",
 "holdMs":0,
 "revealStyle":"sequence",
-"fadeWords":7,
+"fadeWords":5,
 "charFades":true,
 "charIntervalMs":80,
 "durationScale":1.5,
