@@ -82,6 +82,14 @@
     // from the type they were measured in. The page's grid places
     // the field, so it is not centred.
     mount(config, fieldElem, { spels, measuredWith, center: false });
-    if (config.running) play(config, fieldElem, spels, paras, scores);
+    // The order of play (data/luzhai/generators.js): scores 0 and 1 in
+    // random order, then 2 and 3 in random order, then the rest as
+    // recorded. scores.json itself is as exported.
+    const { pairedScores } = await import("./data/luzhai/generators.js");
+    const order = pairedScores(scores, config);
+    if (config.running) {
+      play(config, fieldElem, spels, paras, order.scores, { generators: order.generators });
+      order.release(); // after play() has read which ofld each score is in (startField)
+    }
   </script>
 </notebook>
