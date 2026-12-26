@@ -1,11 +1,11 @@
 {
 "running":true,
-"startField":1,
+"startField":"ofld1",
 "fadeStyle":"together",
 "fadeOrder":"shown",
 "holdMs":0,
 "revealStyle":"sequence",
-"fadeWords":5,
+"fadeWords":7,
 "charFades":true,
 "charIntervalMs":80,
 "durationScale":1.5,
@@ -25,5 +25,6 @@
 "ligatures":"no-common-ligatures",
 "clmnRight":35,
 "fadeOut":"score",
-"fonts":{"cursive":{"family":"Liu Jian Mao Cao","sizeVw":5}}
+"fonts":{"cursive":{"family":"Liu Jian Mao Cao","sizeVw":5}},
+"scoreSettings":[null,null,null,null,{"fadeOut":"window"},{"fadeOut":"window"},{"fadeOut":"window"},{"fadeOut":"window"},{"fadeOut":"window"},{"fadeOut":"window"},{"fadeOut":"window"}]
 }
