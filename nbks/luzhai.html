@@ -13,8 +13,23 @@
       #frame {
         column-gap: 0;
       }
+      /* The page's colours, this poem only: a warm ink-black ground,
+         floralwhite type, and a faint glow in the type's own colour. The score's .glow (custom.tmpl)
+         sets its own, stronger text-shadow on the units, so it still
+         stands out against this base. */
+      html,
+      body {
+        background-color: #0d0b09;
+        color: floralwhite;
+      }
       #field {
         top: 3vw;
+        left: 4vw;
+        text-shadow: 0 0 0.35em rgb(255 250 240 / 0.55),
+          0 0 1.1em rgb(255 250 240 / 0.28);
+      }
+      #field em.visible {
+        color: floralwhite;
       }
       .char {
         transition: all var(--fade-out, 1.3s) ease-in-out;

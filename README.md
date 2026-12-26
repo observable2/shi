@@ -207,3 +207,19 @@ animate with no console errors, and Maple Bridge reads in, pulses with
 `glow`, erases, clears and restarts. Not checked: a side-by-side
 comparison of timing and looks with the Framework originals, or other
 browsers.
+
+---
+
+this evening, = 夕
+we can see = 见
+the cold hillside = 寒山
+and the setting sun = 日
+we see those = 便
+wanders: = 往客
+ourselves = 为
+alone = 独
+the darkness of the woods = 深林事
+we cannot know = 不知
+before us: = 但有
+traces = 迹
+— not of men = 麇麚

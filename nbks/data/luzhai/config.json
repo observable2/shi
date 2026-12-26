@@ -1,6 +1,6 @@
 {
 "running":true,
-"startField":0,
+"startField":1,
 "fadeStyle":"together",
 "fadeOrder":"shown",
 "holdMs":0,

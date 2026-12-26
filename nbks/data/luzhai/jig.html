@@ -10,7 +10,10 @@
      the size and in the font the poem uses (1vw is the same here as
      there), and writes `leftvw` and `topvw` into spels.json as you
      drag a character, nudge it with the arrow keys or type in a
-     number. If spels.json changes on disk (you edit it, or the
+     number. The ofld menu in the panel (or ?ofld=ofld1 in the address)
+     shows one ofld's characters at a time, since every ofld's
+     characters share the same grid and would lie on top of each
+     other; "all" shows them together. If spels.json changes on disk (you edit it, or the
      notebook exports) the page reloads it. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +54,7 @@
   input[type=number] { width: 5.2rem; background: #000; color: inherit; border: 1px solid #444; border-radius: 3px; padding: 2px 4px; font: inherit; }
   input[type=number]:focus { outline: 1px solid #6cf; }
   input[type=range] { width: 7rem; }
+  select { font: inherit; background: #000; color: inherit; border: 1px solid #444; border-radius: 3px; padding: 2px 4px; }
   button { font: inherit; background: #222; color: inherit; border: 1px solid #444; border-radius: 3px; padding: 2px 8px; cursor: pointer; }
   button:hover { background: #2c2c2c; }
   .keys { color: #777; font-size: 11px; margin-top: .8rem; }
@@ -61,6 +65,7 @@
 <div id="panel">
   <h1>Luzhai: Chinese spels</h1>
   <div class="bar">
+    <label>ofld <select id="ofld"></select></label>
     <label><input type="checkbox" id="boxes"> boxes</label>
     <label>zoom <input type="range" id="zoom" min="0.3" max="2" step="0.01"></label>
     <button id="undo" title="Undo (Cmd/Ctrl-Z)">undo</button>
@@ -80,7 +85,10 @@ const field = $("field"), rows = $("rows"), statusEl = $("status");
 const round = (n) => Math.round(n * 1000) / 1000;
 
 let fonts;                 // config.json's fonts table
-let spels = new Map();     // id -> spel record (Chinese only)
+let spels = new Map();     // id -> spel record (Chinese only, every ofld)
+let ofld = new URLSearchParams(location.search).get("ofld");   // the ofld shown, or "all"
+const ofldOf = (s) => s.ofld ?? "(none)";
+const shown = () => [...spels].filter(([, s]) => ofld === "all" || ofldOf(s) === ofld);
 let lastMtime = 0;         // mtime of spels.json as we last saw or wrote it
 let selected = null;       // id
 let busy = false;          // dragging: do not reload under the pointer
@@ -111,25 +119,28 @@ async function flush() {
 // ---- drawing
 function spanOf(id) { return field.querySelector(`[id="${CSS.escape(id)}"]`); }
 function render() {
-  field.innerHTML = [...spels].map(([id, s]) => spelHtml(s, { id, fonts, visible: true })).join("");
+  const list = shown();
+  field.innerHTML = list.map(([id, s]) => spelHtml(s, { id, fonts, visible: true })).join("");
   rows.innerHTML = "";
-  for (const [id, s] of spels) {
+  for (const [id, s] of list) {
     const tr = document.createElement("tr");
     tr.dataset.id = id;
     tr.innerHTML = `<td class="ch">${s.string}</td><td class="id">${id}</td>`
       + `<td><input type="number" step="0.1" data-p="leftvw"></td><td><input type="number" step="0.1" data-p="topvw"></td>`;
     rows.append(tr);
   }
-  for (const [id] of spels) syncRow(id);
+  for (const [id] of list) syncRow(id);
   mark();
   fit();
 }
 function syncRow(id) {
   const s = spels.get(id), tr = rows.querySelector(`tr[data-id="${CSS.escape(id)}"]`);
+  if (!tr) return;                         // not in the ofld shown
   for (const inp of tr.querySelectorAll("input")) if (document.activeElement !== inp) inp.value = s[inp.dataset.p];
 }
 function place(id) {                       // after a change of leftvw/topvw
   const s = spels.get(id), el = spanOf(id);
+  if (!el) return;                         // not in the ofld shown
   el.style.left = s.leftvw + "vw"; el.style.top = s.topvw + "vw";
   syncRow(id);
 }
@@ -147,7 +158,7 @@ function move(id, left, top) {
 // ---- zoom (a CSS scale of the field; 1vw stays the poem's 1vw at 1)
 function setZoom(z) { zoom = z; field.style.transform = `scale(${z})`; $("zoom").value = z; }
 function fit() {
-  const bottom = Math.max(...[...spels.values()].map((s) => s.topvw + (s.heightvw ?? 7.5)), 10);
+  const bottom = Math.max(...shown().map(([, s]) => s.topvw + (s.heightvw ?? 7.5)), 10);
   const px = (bottom + 8) * innerWidth / 100;   // stage height incl. margin
   setZoom(Math.min(1, Math.max(0.3, round(innerHeight / px))));
 }
@@ -209,12 +220,26 @@ function undo() {
 }
 $("undo").addEventListener("click", undo);
 
+// ---- the ofld menu
+function fillOfldMenu() {
+  const names = [...new Set([...spels.values()].map(ofldOf))];
+  if (ofld !== "all" && !names.includes(ofld)) ofld = names[0] ?? "all";
+  $("ofld").innerHTML = [...names, "all"].map((n) => `<option>${n}</option>`).join("");
+  $("ofld").value = ofld;
+}
+$("ofld").addEventListener("change", (e) => {
+  ofld = e.target.value; selected = null;
+  const u = new URL(location.href); u.searchParams.set("ofld", ofld); history.replaceState(null, "", u);
+  render();
+});
+
 // ---- loading, and reloading when spels.json changes on disk
 async function load(first) {
   const r = await fetch("/api/spels"); const j = await r.json();
   fonts = j.fonts; lastMtime = j.mtime;
   spels = new Map(j.spels.map(([key, s]) => [s.id ?? key, s]));
   if (selected && !spels.has(selected)) selected = null;
+  fillOfldMenu();
   if (first) {
     // the cursive font's slices for these characters, before they show
     try { await document.fonts.load('16px "Liu Jian Mao Cao"', [...spels.values()].map((s) => s.string).join("")); } catch {}
