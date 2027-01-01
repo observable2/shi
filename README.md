@@ -30,6 +30,10 @@ nbks/data/<poem>/       config.js, spels.json, paras.json,
 nbks/luzhai.html        Luzhai's player (no calligraphy)
 nbks/scoring-luzhai.html  Luzhai's scoring notebook
 nbks/data/luzhai/       what the notebook exports (see Luzhai)
+nbks/wine-flying.html   wine flying's player
+nbks/scoring-wf.html    wine flying's scoring notebook
+nbks/data/wine-flying/  what the notebook exports, generators.js and
+                        the calligraphy (see wine flying)
 raw/maple-bridge/       (untracked) recordings and score sources,
                         not built
 ```
@@ -148,6 +152,38 @@ In ofld2, 为 is read wéi (tone 2), 麇 jūn (tone 1). These durations are
 edits to `scores.json` by hand: an export that replaces an ofld
 overwrites them (the notebook's export keeps an ofld it did not
 replace, and backs up what it replaces in `_export-backup/`).
+
+## wine flying
+
+Refactored from an Observable notebook of 2021
+(`raw/wine-flying/wine-flying-raw.html`), itself a recreation of a
+HyperCard stack of 1989. Like *Luzhai* it has a scoring notebook,
+`scoring-wf.html`, which exports to `nbks/data/wine-flying/`; the
+animation settings are edited in `config.json` there. The font is the
+config's `fontFamily`, from Google Fonts in both pages, so a change of
+type in the notebook reaches the player with the next export.
+
+`scores.json` has seven scores, timed from three recorded readings of
+the poem (the word timings are `raw/wine-flying/wf_*.json`):
+
+| score | what it does |
+|---|---|
+| 0, 1 | the poem is read in; all of it fades |
+| 2 | the parallels, a group at a time |
+| 3 | another path through the words, one by one, each with the calligraphy of its characters, 1.5 times slower |
+| 4 | the same path, in four segments |
+| 5, 6 | the path with its segments in a new random order each cycle; it fades in that order |
+
+`tools/wine-flying-scores.mjs` made the file, and replaces it if run
+again. `generators.js` adds what the file does not say, by score number:
+the characters of score 3 and the shuffling of 5 and 6. So when the text
+or type changes, choose "new text, keep the folder's scores" in the
+Export, and if scores are added or reordered, update the numbers in
+`generators.js` and `scoreSettings`.
+
+Differences from the notebook of 2021: the single characters keep their
+proportions (they were stretched 1.4 times as wide) and each fades on its
+own (one image used to change its source, which could cut a fade short).
 
 ## What came from where
 

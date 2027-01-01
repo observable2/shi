@@ -1,0 +1,120 @@
+<!doctype html>
+<notebook theme="midnight">
+  <title>wine flying</title>
+  <script id="2" type="text/markdown" hidden="">
+    # wine flying
+  </script>
+  <script id="1" type="text/html">
+    <style>
+      /* The calligraphy, 47.8vw high, then the field, whose origin is
+         at 41vw: a fixed first column, as spels.json's positions are
+         in vw. The type and the fade times come from config.json
+         (typeCss, below). */
+      #frame {
+        grid-template-columns: 40vw 1fr;
+        padding: 1vw;
+        column-gap: 0;
+        min-height: 49.8vw;
+        overflow: hidden;
+      }
+      #frame img {
+        width: auto;
+        height: 47.8vw;
+        max-width: none;
+      }
+      #field {
+        top: 2.2vw;
+      }
+      /* The characters of single words, behind the words: each an
+         image of the whole sheet with only those characters on it, as
+         high as the calligraphy (placed at ZI_LEFT, ZI_TOP, below). */
+      #field .spel img {
+        opacity: 0.4;
+      }
+      .spel {
+        transition: opacity var(--fade-out, 1.5s) ease-in-out;
+      }
+      .spel.visible {
+        transition: opacity var(--fade-in, 1.5s) ease-in-out;
+      }
+    </style>
+    <div id="frame">
+      <img id="calligraphy" class="zi" alt="">
+      <div id="field"></div>
+    </div>
+    <div id="byline">
+      <span id="bytext"><cite>wine flying</cite> by John Cayley, from a quatrain by Qian Qi (8th century).<br>First published as <a href="https://archive.org/details/hypercard_wine-flying">a HyperCard stack</a> in 1989, recreated in 2021.</span>
+    </div>
+  </script>
+  <script id="3" type="module">
+    // wait for the DOM before querying elements
+    await new Promise(resolve => requestAnimationFrame(resolve));
+
+    // The config exported by scoring-wf.html: the settings the spels
+    // were measured with, and the animation (edited in the file).
+    const { createConfig, typeCss, mount, play } = await import("scoringthespeltair");
+    const config = createConfig(await FileAttachment("./data/wine-flying/config.json").json());
+    // --- DEBUG configuration
+    // config.running = false; // DEBUG
+    const fieldElem = document.getElementById("field");
+    document.getElementById("calligraphy").src = await FileAttachment("./data/wine-flying/wf_colophon.webp").url();
+    // the type, from that config: its font from Google Fonts, the file
+    // the notebook measures with, then its CSS (typeCss)
+    const fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = `https://fonts.googleapis.com/css2?family=${config.fontFamily.replace(/ /g, "+")}:wght@${config.fontWeight}&display=swap`;
+    await new Promise((resolve) => { fontLink.onload = fontLink.onerror = resolve; document.head.append(fontLink); });
+    await document.fonts.load(`${config.fontWeight} 16px "${config.fontFamily}"`);
+    const typeStyle = document.createElement("style");
+    typeStyle.textContent = typeCss(config, "#field");
+    document.head.append(typeStyle);
+
+    const words = new Map(await FileAttachment("./data/wine-flying/spels.json").json());
+    const paras = await FileAttachment("./data/wine-flying/paras.json").json();
+    const scores = await FileAttachment("./data/wine-flying/scores.json").json();
+    const measuredWith = await FileAttachment("./data/wine-flying/measured.json").json();
+
+    // --- the characters ---
+    // each word's image (every file named in full, so that the build
+    // finds it)
+    const images = {
+      rich: await FileAttachment("./data/wine-flying/wf_rich.webp").url(),
+      scarlet: await FileAttachment("./data/wine-flying/wf_scarlet.webp").url(),
+      deepens: await FileAttachment("./data/wine-flying/wf_deepens.webp").url(),
+      herb: await FileAttachment("./data/wine-flying/wf_herb.webp").url(),
+      path: await FileAttachment("./data/wine-flying/wf_path.webp").url(),
+      faint: await FileAttachment("./data/wine-flying/wf_faint.webp").url(),
+      turquoise: await FileAttachment("./data/wine-flying/wf_turquoise.webp").url(),
+      fills: await FileAttachment("./data/wine-flying/wf_fills.webp").url(),
+      mountain: await FileAttachment("./data/wine-flying/wf_mountain.webp").url(),
+      window: await FileAttachment("./data/wine-flying/wf_window.webp").url(),
+      envy: await FileAttachment("./data/wine-flying/wf_envy.webp").url(),
+      you: await FileAttachment("./data/wine-flying/wf_you.webp").url(),
+      butterfly: await FileAttachment("./data/wine-flying/wf_butterfly.webp").url(),
+      through: await FileAttachment("./data/wine-flying/wf_through.webp").url(),
+      dreams: await FileAttachment("./data/wine-flying/wf_dreams.webp").url(),
+      under: await FileAttachment("./data/wine-flying/wf_under.webp").url(),
+      flowers: await FileAttachment("./data/wine-flying/wf_flowers.webp").url(),
+      wine: await FileAttachment("./data/wine-flying/wf_wine.webp").url(),
+      flying: await FileAttachment("./data/wine-flying/wf_flying.webp").url(),
+    };
+    // where the sheets go, in vw from the field's origin
+    const ZI_LEFT = -2.5, ZI_TOP = -2.2;
+    // They are spels too, which the scores can show and hide: one for
+    // each word that has an image, drawn before (so behind) the words.
+    const { arrange, zi } = await import("./data/wine-flying/generators.js");
+    const characters = Array.from(words)
+      .map(([id, spel]) => [id, images[spel.string.toLowerCase().replace(/[^a-z]/g, "")]])
+      .filter(([, url]) => url)
+      .map(([id, url]) => [zi(id), { string: "", leftvw: ZI_LEFT, topvw: ZI_TOP, inner: `<img class="zi" alt="" src="${url}">` }]);
+    const spels = new Map([...characters, ...words]);
+
+    // Puts the spels in the field and warns in the console if the type
+    // differs from the type they were measured in. The page's grid
+    // places the field, so it is not centred.
+    mount(config, fieldElem, { spels, measuredWith, center: false });
+    // the scores as played: with the characters, and the path shuffled
+    const arranged = arrange(scores, spels);
+    if (config.running) play(config, fieldElem, spels, paras, arranged.scores, { generators: arranged.generators });
+  </script>
+</notebook>
